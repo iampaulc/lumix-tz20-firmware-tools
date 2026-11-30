@@ -1,12 +1,20 @@
-# Panasonic Lumix DMC-TZ20 - Reverse Engineering & Modding Blueprint
+# Panasonic Lumix DMC-TZ20 / DMC-ZS10 - Reverse Engineering & Modding Blueprint
 
-- **Firmware**: `TZ20_V12.bin` (v1.20, 24280576 bytes)
-- **MD5 (@0x040)**: `d0b9b2dd1a03c48dafd84e09758dda18` (verified)
-- **SHA-256 roundtrip**: `0949d8bf4b9127ec3d82894d6eb2da4e4afe4935faa335e5800a318e22bed047`
-- **SDRAM VMA**: `0x7b600000`
-- **Ghidra 12.2 C**: **17 256 functions** (99.87% clean, 708 602 lines, 16.92 MB)
+## 1. Hardware & Encryption Summary
 
-## Partitions (17)
+- **Camera**: Panasonic Lumix DMC-TZ20 / DMC-ZS10
+- **SoC / CPU**: Venus Engine FHD (MN103S / AM33) (`mn10300:LE:32:default`)
+- **RTOS**: uITRON
+- **Firmware**: `TZ20_V12.bin` (v1.20, `24280576` bytes / `0x1727e00`)
+- **UPD Mode 2 Integrity**:
+  - MD5 (`@0x040..0x04F`): `d0b9b2dd1a03c48dafd84e09758dda18` (100% verified)
+  - Bit-for-bit roundtrip SHA-256: `0949d8bf4b9127ec3d82894d6eb2da4e4afe4935faa335e5800a318e22bed047`
+- **SDRAM Load Address (VMA)**: `0x7b600000`
+- **Ghidra 12.2 C Decompilation**: **17 256 functions** (**99.87% clean**, 708 602 lines, 16.92 MB) in `decompiled/tz20_program_all.c`
+
+---
+
+## 2. Partition Table (17 Partitions)
 
 | # | Name | File Offset | Size | Flash Address |
 | :--- | :--- | :--- | :--- | :--- |
@@ -28,7 +36,9 @@
 | `15` | `frame_pack` | `0x16d3e00` | `0x50000` (320 KB) | `0x02b40000` |
 | `16` | `avchd_info` | `0x1723e00` | `0x4000` (16 KB) | `0x02ba0000` |
 
-## X-Ray Scan
+---
+
+## 3. Automated Firmware X-Ray (`lumix_fw_tool.mjs scan`)
 
 ```text
 === LUMIX FIRMWARE X-RAY: TZ20 v1.20 ===
