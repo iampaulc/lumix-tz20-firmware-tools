@@ -1,6 +1,6 @@
 # Panasonic Lumix DMC-TZ20 / DMC-ZS10 - Full Firmware Reverse Engineering, Decompilation & Modding Toolkit
 
-Complete reverse engineering, decryption, re-signing, and full **Ghidra MN103S C decompilation (17 256 functions / 708 602 lines of C)** for the **Panasonic Lumix DMC-TZ20 / DMC-ZS10** (Venus Engine FHD (MN103S / AM33), uITRON RTOS), powered by our universal **[lumix-upd-toolkit](https://github.com/iampaulc/lumix-upd-toolkit)** (`lumix_fw_tool.mjs`).
+Complete reverse engineering, decryption, re-signing, and full **Ghidra MN103S C decompilation (17 256 functions / 708 602 lines of C)** for the **Panasonic Lumix DMC-TZ20 / DMC-ZS10** (Venus Engine FHD (MN103S / AM33), uITRON RTOS), powered by our universal **[open-camera-firmware](https://github.com/iampaulc/open-camera-firmware)** (`lumix_fw_tool.mjs`).
 
 ## Highlights
 
@@ -19,7 +19,7 @@ Complete reverse engineering, decryption, re-signing, and full **Ghidra MN103S C
 
 | Path | Description |
 | :--- | :--- |
-| `lumix_fw_tool.mjs` | Universal zero-dependency CLI ([lumix-upd-toolkit](https://github.com/iampaulc/lumix-upd-toolkit)) |
+| `lumix_fw_tool.mjs` | Universal zero-dependency CLI ([open-camera-firmware](https://github.com/iampaulc/open-camera-firmware)) |
 | `decompiled/tz20_program_all.c` | Full Ghidra 12.2 C decompilation of `01_program.bin` (`@0x7b600000`) |
 | `decompiled/functions_index.txt` | Address, size, and name index of all discovered functions |
 | `decrypted_partitions/` | All 17 extracted partitions + `partitions.json` |
